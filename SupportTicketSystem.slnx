@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SupportTicketSystem.Api/SupportTicketSystem.Api.csproj" Id="c8eecc93-fbae-4d50-a785-18a91db8be89" />
+  <Project Path="SupportTicketSystem.Application/SupportTicketSystem.Application.csproj" />
+  <Project Path="SupportTicketSystem.Domain/SupportTicketSystem.Domain.csproj" />
+  <Project Path="SupportTicketSystem.Infrastructure/SupportTicketSystem.Infrastructure.csproj" Id="8ff4d798-c9ec-4763-b3b4-2e092ab2c98f" />
+</Solution>
