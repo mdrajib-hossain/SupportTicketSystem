@@ -11,5 +11,7 @@ namespace SupportTicketSystem.Domain.Entities
         public TicketPriority(Guid id) : base(id)
         {
         }
+
+        public string Name { get; set; }
     }
 }
