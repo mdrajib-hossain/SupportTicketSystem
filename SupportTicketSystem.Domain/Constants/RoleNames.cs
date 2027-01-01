@@ -11,9 +11,10 @@ namespace SupportTicketSystem.Domain.Constants
         // The claim name we use for roles inside the JWT.
         public const string ClaimType = "role";
 
+        public const string SuperAdmin = "SuperAdmin";
         public const string SupportAgent = "SupportAgent";
         public const string Customer = "Customer";
-        public const string SuperAdmin = "SuperAdmin";
+        
     }
     public static class PermissionNames
     {

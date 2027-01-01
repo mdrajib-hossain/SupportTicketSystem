@@ -1,0 +1,21 @@
+﻿
+
+using Microsoft.Extensions.DependencyInjection;
+using SupportTicketSystem.Application.Interfaces;
+using SupportTicketSystem.Application.Services;
+
+
+namespace SupportTicketSystem.Application
+{
+    public static class DependencyInjection
+    {
+        public static IServiceCollection AddApplication(this IServiceCollection services)
+        {
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IRoleService, RoleService>();
+            services.AddScoped<IAuthService, AuthService>();
+
+            return services;
+        }
+    }
+}
