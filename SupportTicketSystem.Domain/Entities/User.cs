@@ -20,6 +20,7 @@ namespace SupportTicketSystem.Domain.Entities
         private string _passwordHash;
 
 
+        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
         public string FirstName
         {
             get { return _firstName; }
