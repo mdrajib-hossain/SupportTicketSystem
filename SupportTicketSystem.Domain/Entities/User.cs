@@ -1,17 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
+﻿
 namespace SupportTicketSystem.Domain.Entities
 {
+
     public class User : BaseEntity
     {
-        public User(Guid id) : base(id)
-        {
-        }
 
+        public User() : base(Guid.NewGuid())
+        {
+
+        }
 
         private string _firstName;
         private string _lastName;
@@ -19,10 +16,7 @@ namespace SupportTicketSystem.Domain.Entities
         private string? _phoneNumber;
         private string _passwordHash;
 
-        public string Username { get; set; } = string.Empty;
-        public string? AvatarUrl { get; set; } = string.Empty;
 
-        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
         public string FirstName
         {
             get { return _firstName; }
@@ -53,7 +47,14 @@ namespace SupportTicketSystem.Domain.Entities
             set { _passwordHash = value; }
         }
 
+        public string Username { get; set; } = string.Empty;
+        public string? AvatarUrl { get; set; } = string.Empty;
+
+        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
 
     }
+
+
+
 }
