@@ -1,0 +1,21 @@
+﻿using SupportTicketSystem.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SupportTicketSystem.Application.Interfaces
+{
+    public interface IUserRepository
+    {
+        User AddUser(User user);
+        User UpdateUser(User user);
+        bool DeleteUser(User user);
+        User? GetUserById(Guid id);
+        List<User> GetUsers();
+        User? GetUserByEmail(string email);
+        void AddUserRole(UserRole userRole);
+        void RemoveUserRole(UserRole userRole);
+    }
+}
