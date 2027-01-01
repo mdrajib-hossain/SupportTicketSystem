@@ -19,6 +19,8 @@ namespace SupportTicketSystem.Domain.Entities
         private string? _phoneNumber;
         private string _passwordHash;
 
+        public string Username { get; set; } = string.Empty;
+        public string? AvatarUrl { get; set; } = string.Empty;
 
         public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
         public string FirstName
