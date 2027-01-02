@@ -14,6 +14,11 @@ namespace SupportTicketSystem.Domain.Entities
         public Guid CreatedBy { get; private set; }
         public Guid? ModifiedBy { get; private set; }
 
+        public void MarkAsModified()
+        {
+            ModifiedAt = DateTime.UtcNow;
+        }
+
         public BaseEntity(Guid id)
         {
             Id = id;

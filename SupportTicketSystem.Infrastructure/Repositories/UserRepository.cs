@@ -1,0 +1,87 @@
+﻿using Microsoft.EntityFrameworkCore;
+using SupportTicketSystem.Application.Interfaces;
+using SupportTicketSystem.Domain.Entities;
+using SupportTicketSystem.Infrastructure.Persistence;
+
+namespace SupportTicketSystem.Infrastructure.Repositories
+{
+    public class UserRepository : IUserRepository
+    {
+        private readonly SupportTicketSystemDbContext _context;
+
+        public UserRepository(
+            SupportTicketSystemDbContext context)
+        {
+            _context = context;
+        }
+
+        private readonly List<User> _users = new List<User>();
+
+        public User AddUser(User user)
+        {
+            _context.Users.Add(user);
+            _context.SaveChanges();
+
+            return user;
+        }
+
+        public User UpdateUser(User user)
+        {
+            _context.Users.Update(user);
+            _context.SaveChanges();
+            return user;
+        }
+
+        public bool DeleteUser(User user)
+        {
+            return _users.Remove(user);
+        }
+
+        public User? GetUserById(Guid id)
+        {
+            var userQueryable = _context.Users
+                .Include(u => u.UserRoles)
+                    .ThenInclude(ur => ur.Role)
+                        .ThenInclude(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                .Where(u => u.Id == id);
+
+            var queryString = userQueryable.ToQueryString();
+
+            return userQueryable.SingleOrDefault();
+        }
+
+        public List<User> GetUsers()
+        {
+            return _users.ToList();
+        }
+
+        // IMPORTANT: Lazy Loading & Eager Loading
+        public User? GetUserByEmail(string email)
+        {
+            var userQueryable = _context.Users
+                .Include(u => u.UserRoles)
+                    .ThenInclude(ur => ur.Role)
+                        .ThenInclude(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                .Where(u => u.Email == email);
+
+            var queryString = userQueryable.ToQueryString();
+
+            return userQueryable.SingleOrDefault();
+
+        }
+        public void AddUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Add(userRole);
+            _context.SaveChanges();
+        }
+
+        public void RemoveUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Remove(userRole);
+            _context.SaveChanges();
+        }
+    }
+
+}
